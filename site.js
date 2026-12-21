@@ -30,16 +30,16 @@ if($('.show')){
  const msg=()=>$('.form a').href='https://wa.me/905349602514?text='+encodeURIComponent(['Merhaba, '+$('#issue').value+'.',$('#loc').value.trim(),pin,'Ücret ve tahmini varış süresi nedir?'].filter(Boolean).join(' '));
  $('#issue').onchange=$('#loc').oninput=msg;msg();
  $('#gps').onclick=()=>{
- const id=++pending,done=s=>{$('output').textContent=s;$('#gps').disabled=false;msg()};
- if(pin){pin='';$('#gps').textContent='◎ Konumumu ekle';done('Konum kaldırıldı.');return}
- const fail=()=>done('Konum alınamadı. Mahalle veya yol adını yazabilirsiniz.');
+ const id=++pending,wa=()=>{msg();location.href=$('.form a').href},
+ done=(t,go)=>{$('output').textContent=t;$('#gps').disabled=false;if(go)wa()};
+ const fail=()=>done('Konum alınamadı, WhatsApp konumsuz açılıyor.',1);
  if(!navigator.geolocation)return fail();
- $('#gps').disabled=true;$('output').textContent='Konum bekleniyor…';
+ $('#gps').disabled=true;$('output').textContent='Konum alınıyor…';
  navigator.geolocation.getCurrentPosition(({coords:c})=>{
  if(id!==pending)return;
  pin='https://maps.google.com/?q='+c.latitude.toFixed(6)+','+c.longitude.toFixed(6);
- $('#gps').textContent='Konumu kaldır';done('Konum mesajınıza eklendi. WhatsApp’ta kontrol edip gönderin.')
- },fail,{timeout:10000,enableHighAccuracy:true})
+ done('Konum eklendi, WhatsApp açılıyor…',1)
+ },fail,{timeout:8000,enableHighAccuracy:true,maximumAge:60000})
  };
  if('IntersectionObserver'in window){
  const ob=new IntersectionObserver(items=>items.forEach(({target:x,isIntersecting:v})=>{
