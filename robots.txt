@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zendybeatz.github.io/FilizOto/sitemap.xml
