@@ -4,7 +4,7 @@ $('#nav').onclick=()=>{ $('#nav').classList.remove('open');$('#menu').setAttribu
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[data-ev]');
  if(a){(window.dataLayer=window.dataLayer||[]).push({event:'filiz_'+a.dataset.ev,page:location.pathname});
- if(a.dataset.ev==='tel'&&window.gtag)gtag('event','conversion',{send_to:'AW-18649057260/tbqlCJXl2tEdEOyPyLxF',value:1.0,currency:'TRY'});}
+ if(a.dataset.ev==='tel'&&window.gtag)gtag('event','conversion',{send_to:'AW-18649057260/hRtyCMTBp9UdEOyPyLxF',value:1.0,currency:'TRY'});}
 });
 (function(){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','AW-18649057260');
  const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=AW-18649057260';document.head.appendChild(g)})();
